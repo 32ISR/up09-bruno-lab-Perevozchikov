@@ -1,0 +1,36 @@
+meta {
+  name: Create bid
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/items/{{itemId}}/bids
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "amount": 85000
+  }
+}
+
+docs {
+  Нельзя делать ставку на свой товар: для успешного запроса войдите под другим пользователем
+  (выполните Register ещё раз, затем подставьте itemId чужого товара).
+}
+
+tests {
+  test("status is 200 or 201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+}

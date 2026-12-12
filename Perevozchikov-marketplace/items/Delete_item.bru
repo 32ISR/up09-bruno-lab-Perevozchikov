@@ -1,0 +1,25 @@
+meta {
+  name: Delete item
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/items/{{itemId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Удалить можно только свой товар и только если на него нет ставок.
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

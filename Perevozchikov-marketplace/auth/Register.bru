@@ -1,0 +1,45 @@
+meta {
+  name: Register
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "username": "{{username}}",
+    "password": "{{password}}",
+    "email": "{{email}}"
+  }
+}
+
+script:pre-request {
+  const suffix = Date.now();
+  bru.setVar("username", "user" + suffix);
+  bru.setVar("password", "password123");
+  bru.setVar("email", "user" + suffix + "@test.com");
+}
+
+script:post-response {
+  if (res.body && res.body.token) {
+    bru.setVar("token", res.body.token);
+  }
+}
+
+tests {
+  test("status is 200 or 201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+  test("token returned", function () {
+    expect(res.body.token).to.be.a("string");
+  });
+}

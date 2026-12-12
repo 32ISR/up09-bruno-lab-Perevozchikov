@@ -1,0 +1,24 @@
+meta {
+  name: Current user
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("has username", function () {
+    expect(res.body.username).to.be.a("string");
+  });
+}
