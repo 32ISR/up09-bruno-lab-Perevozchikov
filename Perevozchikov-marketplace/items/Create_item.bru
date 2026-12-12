@@ -1,0 +1,43 @@
+meta {
+  name: Create item
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/items
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "iPhone 14",
+    "description": "Новый iPhone 14 в идеальном состоянии, все аксессуары в комплекте",
+    "price": 80000,
+    "imageUrl": "https://example.com/iphone.jpg"
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.id) {
+    bru.setVar("itemId", res.body.id);
+  }
+}
+
+tests {
+  test("status is 200 or 201", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+  });
+  test("item has id", function () {
+    expect(res.body.id).to.exist;
+  });
+}
